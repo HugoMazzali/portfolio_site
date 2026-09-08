@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Notebook #2| Hugo Mazzali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="project-page-body">
+  <main class="project-page">
+
+    <div class="project-arrow-nav">
+    <a class="project-arrow left-arrow" href="WIP.html" aria-label="Previous project">←</a>
+    <a class="project-arrow right-arrow" href="tie-rods.html" aria-label="Next project">→</a>
+    </div>
+
+    <a class="back-link" href="../index.html#projects">← Back to home</a>
+
+    <header class="project-hero">
+      <p class="project-meta">Personal Notebook / Engineering &amp; Design</p>
+      <h1 class="project-title">Engineering Notebook</h1>
+      <p class="project-intro">
+        <!-- PLACEHOLDER: replace with real context on the job/role this notebook is from. -->
+        This notebook followed me through a stretch of hands-on design work at Corning Incorporated.
+        Filled with early sketches and half-finished calculations, its a glimpse into my design thinking
+        process. I keep one of these on hand at all times, and this one happened to perfectly fit
+        every little idea and margin note over a summer working as a mechanical designer.
+      </p>
+    </header>
+
+    <section class="project-section">
+      <h2 class="project-section-title">Overview</h2>
+      <p>
+        <!-- PLACEHOLDER: replace with real context. -->
+        This book was my companion for the start to finish design of a mechanical system
+        with the goal of safely menufacturing a product at extremely high quantites in a 
+        contamination-heavy environment.
+      </p>
+      <p>
+        
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-title">Details</h2>
+      <div class="project-details">
+        <p><strong>Role:</strong> Manufacturing Design Engineer</p>
+        <p><strong>Tools:</strong> Pen and Paper </p>
+        <p><strong>Context:</strong> New Fiber Product Development</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-title">Notebook</h2>
+      <div class="notebook-flip-wrap">
+        <div id="notebook-flip" class="notebook-flip"></div>
+        <div class="notebook-flip-controls">
+          <button type="button" id="notebook-flip-prev" class="btn">← Prev</button>
+          <span id="notebook-flip-count" class="notebook-flip-page-count"></span>
+          <button type="button" id="notebook-flip-next" class="btn">Next →</button>
+        </div>
+        <p class="notebook-flip-hint">Drag a page corner, or use the arrows, to turn pages.</p>
+      </div>
+    </section>
+
+  </main>
+  <script src="../draw-title.js"></script>
+  <script src="../vendor/page-flip.js"></script>
+  <script src="../notebook.js"></script>
+  <script src="notebook-flip.js"></script>
+</body>
+</html>

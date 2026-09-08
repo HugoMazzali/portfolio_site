@@ -27,26 +27,30 @@
       <svg class="page-path" aria-hidden="true"></svg>
 
       <section id="home" class="panel">
-        <div class="intro-page">
-          <div class="intro-image">
-            <img src="images/headshot_prof.jpg" alt="Home image">
-            <p class="home-subtext">
-              Thanks for checking out my website!
-            </p>
+        <div class="home-inner">
+          <div class="intro-page">
+            <div class="intro-image">
+              <img src="images/headshot_prof.jpg" alt="Home image">
+              <p class="home-subtext">
+                Thanks for checking out my website!
+              </p>
+            </div>
+            <div class="text-page intro-text">
+              <p class="section-meta">Mechanical Engineer / Product Designer</p>
+              <p class="text-header">Hi!</p>
+              <p>
+                My name is Hugo Mazzali. I'm a junior at Cornell University studing mechanical engineering.
+                I love designing, drawing, machining, and building. I'm passionate about precision engineering,
+                physics, architecture, automotive engineering, and human centered design. When I'm not in the garage
+                building a Baja racecar, I'll most likely watching movies, drawing, or listening to music of all kinds.
+              </p>
+              <p>
+                Please feel free to reach me at <a href="mailto:hlm89@cornell.edu"><strong>hlm89@cornell.edu</strong></a>
+              </p>
+            </div>
           </div>
-          <div class="text-page intro-text">
-            <p class="section-meta">Mechanical Engineer / Product Designer</p>
-            <p class="text-header">Hi!</p>
-            <p>
-              My name is Hugo Mazzali. I'm a junior at Cornell University studing mechanical engineering.
-              I love designing, drawing, machining, and building. I'm passionate about precision engineering,
-              physics, architecture, automotive engineering, and human centered design. When I'm not in the garage
-              building a Baja racecar, I'll most likely watching movies, drawing, or listening to music of all kinds.
-            </p>
-            <p>
-              Please feel free to reach me at <a href="mailto:hlm89@cornell.edu"><strong>hlm89@cornell.edu</strong></a>
-            </p>
-          </div>
+
+          <div id="home-notebook-scroll" class="home-notebook"></div>
         </div>
           <div class="scroll-cue" aria-hidden="true">
             <span></span>
@@ -160,6 +164,11 @@
               <img src="images/ansys_cover.jpg" alt="Project preview">
               <span class="project-label">WIP</span>
             </a>
+
+            <a class="project-thumb" href="projects/notebook.html">
+              <img src="images/notebooks/pages-thumbs/page-001.jpg" alt="Engineering notebook preview">
+              <span class="project-label">Engineering Notebook</span>
+            </a>
           </div>
         </div>
           <div class="scroll-cue" aria-hidden="true">
@@ -244,6 +253,7 @@
   <script src="draw-title.js"></script>
   <script src="gloop.js"></script>
   <script src="tilt.js"></script>
+  <script src="home-notebook.js"></script>
   <script src="page-path.js"></script>
 </body>
 </html>

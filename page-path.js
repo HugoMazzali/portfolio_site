@@ -84,15 +84,12 @@
   }
 
   function build() {
-    if (window.innerWidth <= MOBILE_BREAKPOINT) {
-      svg.innerHTML = "";
-      svg.style.display = "none";
-      path = null;
-      return;
-    }
+    var mobile = window.innerWidth <= MOBILE_BREAKPOINT;
 
     var home = document.querySelector("#home .text-header");
     var homePage = document.querySelector("#home .intro-page");
+    var homeNotebook = document.querySelector("#home .home-notebook");
+    var homePageEl = document.querySelector("#home .text-page");
     var sketches = document.querySelector("#drawings .drawings-title .text-header");
     var sketchesWrap = document.querySelector("#drawings .drawings-wrap");
     var education = document.querySelector("#education .text-header");
@@ -106,10 +103,33 @@
 
     if (!home || !sketches || !education || !cv || !contact || !projects) return;
 
-    svg.style.display = "";
-
     var contentRect = content.getBoundingClientRect();
     contentDocTop = contentRect.top + window.scrollY;
+
+    if (mobile) {
+      // No room for the drawn line on small screens, but the text still
+      // needs its scroll-triggered fade-in, so build just the reveal
+      // triggers (using the same anchor math as the desktop dots) and
+      // skip everything path/corridor-related.
+      svg.innerHTML = "";
+      svg.style.display = "none";
+      path = null;
+      segments = [];
+      pathLength = 0;
+      renderedPathLength = 0;
+
+      revealStops = [
+        { el: homePageEl, y: sideDot(home, contentRect).y },
+        { el: educationPage, y: sideDot(education, contentRect).y },
+        { el: cvPage, y: sideDot(cv, contentRect).y },
+        { el: contactPage, y: sideDot(contact, contentRect).y }
+      ].filter(function (r) { return !!r.el; });
+
+      updateDraw();
+      return;
+    }
+
+    svg.style.display = "";
 
     var s0 = sideDot(home, contentRect);
     var s1 = topDot(sketches, contentRect);
@@ -132,11 +152,10 @@
     ];
     // Home's own .text-page is handled separately below (its reveal should
     // trigger right at the start of the path, at s0).
-    var homePageEl = document.querySelector("#home .text-page");
 
     // Widest right-hand extent across every section, so the vertical trunk
     // never runs through any section's own content.
-    var wraps = [homePage, sketchesWrap, educationPage, cvPage, contactPage, projectsWrap];
+    var wraps = [homePage, homeNotebook, sketchesWrap, educationPage, cvPage, contactPage, projectsWrap];
     var corridorX = 0;
     wraps.forEach(function (el) {
       if (!el) return;
@@ -234,15 +253,26 @@
 
   function updateDraw() {
     ticking = false;
-    if (!path) return;
 
     var revealY = (window.scrollY + window.innerHeight * TRIGGER_FRACTION) - contentDocTop;
-    var drawn = Math.min(drawnLengthFor(revealY), renderedPathLength);
-    var offset = Math.max(0, renderedPathLength - drawn);
-    path.style.strokeDashoffset = offset.toFixed(1);
+
+    if (path) {
+      var drawn = Math.min(drawnLengthFor(revealY), renderedPathLength);
+      var offset = Math.max(0, renderedPathLength - drawn);
+      path.style.strokeDashoffset = offset.toFixed(1);
+    }
+
+    // On short/narrow viewports the trigger point (TRIGGER_FRACTION down
+    // the viewport) may never reach the last section's natural y even at
+    // max scroll, so cap every stop at what is actually reachable — the
+    // last section then reveals right as its reader hits the bottom
+    // instead of never revealing at all.
+    var maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var maxRevealY = (maxScrollY + window.innerHeight * TRIGGER_FRACTION) - contentDocTop;
 
     revealStops.forEach(function (r) {
-      if (revealY >= r.y) {
+      var triggerY = Math.min(r.y, maxRevealY);
+      if (revealY >= triggerY) {
         if (!r.el.dataset.pathRevealed) {
           r.el.dataset.pathRevealed = "1";
           r.el.classList.add("revealed");
