@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wind Turbine Blade Design | Hugo Mazzali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="project-page-body">
+  <main class="project-page">
+
+    <div class="project-arrow-nav">
+    <a class="project-arrow left-arrow" href="ethics-safety-critical-systems.html" aria-label="Previous project">←</a>
+    <a class="project-arrow right-arrow" href="tie-rods.html" aria-label="Next project">→</a>
+    </div>
+
+    <a class="back-link" href="../index.html#projects">← Back to home</a>
+
+    <header class="project-hero">
+      <p class="project-meta">Aerodynamic Design / Wind Tunnel Testing</p>
+      <h1 class="project-title">Wind Turbine Blade Design</h1>
+      <p class="project-intro">
+        A three-person team project in MAE 4272 (Fluids &amp; Heat Transfer Lab) at Cornell: design, 3D print,
+        and wind-tunnel test a small turbine blade meant to beat a baseline blade's efficiency.
+      </p>
+    </header>
+
+    <section class="project-section">
+      <h2 class="project-section-title">Overview</h2>
+      <p>
+        We were asked to design a blade that extracts wind energy more efficiently than a provided baseline,
+        Blade 7, at a target operating point of 4.8 m/s wind speed and 1,500 RPM. That wind speed sits near the
+        most common value in the site's wind distribution. The blade had to stay under 6 inches long, fit the
+        existing rotor hub, survive rotational and aerodynamic loads in Accura 25 resin, and stay inside the test
+        rig's 35 mNm torque and 3,500 RPM limits.
+      </p>
+      <figure class="project-full-image">
+        <img src="../images/blade-photo.jpg" alt="Our white 3D-printed blade next to the gray baseline Blade 7 on its hub">
+        <figcaption>Our printed blade (white) next to the baseline Blade 7 (gray).</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-title">Design Process</h2>
+      <p>
+        We kept Blade 7's NACA 4412 airfoil so that any difference in performance would come from geometry alone,
+        and picked a design angle of attack of 9° (lift coefficient about 1.1) for a good lift-to-drag balance.
+        A Python script applied the Betz-Glauert optimum-blade equations to produce chord and twist distributions,
+        and a second script in Fusion built the 3D blade from them by lofting 20 airfoil sections. Because the
+        geometry was generated rather than drawn by hand, every design change was a quick re-run instead of a
+        rebuild. The final blade was 5 inches long, tapering from a 44 mm root chord to a 12 mm tip.
+      </p>
+      <figure class="project-full-image">
+        <img src="../images/blade-cad.png" alt="Top view of the blade CAD model, 5.001 inches long">
+        <figcaption>Final blade CAD in Fusion, generated from 20 lofted NACA 4412 sections.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-title">Testing and Results</h2>
+      <p>
+        We tested the blade in a wind tunnel at 4.3, 4.8 and 5.3 m/s, measuring torque and RPM across a range
+        of brake loads, and compared it with Blade 7's data at 4.65 m/s. Because the two blades differ in size and
+        were tested at different wind speeds, we compared them using power and torque coefficients plotted against
+        tip-speed ratio, which normalize for rotor size and wind speed. Our blade peaked at about 0.3 W near
+        1,640 RPM, close to its 1,500 RPM target, and ran without structural failure. It produced about 30% less
+        total power than the larger Blade 7, but matched its power coefficient near a tip-speed ratio of 5. Its peak
+        efficiency also landed at the same tip-speed ratio at all three wind speeds, a sign of consistent behavior.
+      </p>
+      <p>
+        The data also exposed a design error: our twist calculation placed the blade root at the rotor center
+        instead of at the 1-inch hub radius, so the inner third of the blade ran at negative angles of attack and
+        added drag instead of torque. We documented the root cause and produced a corrected 6-inch CAD model as the
+        next iteration.
+      </p>
+      <figure class="project-full-image" style="max-width: 560px;">
+        <img src="../images/blade-cp-tsr.png" alt="Plot of power coefficient against tip-speed ratio for our blade at three wind speeds and Blade 7">
+        <figcaption>Power coefficient vs. tip-speed ratio: our blade (Blade 141) at three wind speeds against Blade 7.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-title">My Contribution</h2>
+      <p>
+        I owned the blade CAD, turning the calculated chord and twist distributions into the printable model.
+        I also wrote the experimental procedure for the wind-tunnel tests, and after testing I interpreted the
+        collected data, including the coefficient-based comparison with Blade 7.
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-title">Details</h2>
+      <div class="project-details">
+        <p><strong>Role:</strong> Blade CAD, Experimental Procedure, Data Interpretation</p>
+        <p><strong>Tools:</strong> Fusion, Python, Wind Tunnel, SLA 3D Printing</p>
+        <p><strong>Team:</strong> Hugo Mazzali, Benjamin Brown, Brianna Cheng</p>
+        <p><strong>Context:</strong> MAE 4272 Fluids &amp; Heat Transfer Lab, Cornell University, Fall 2026</p>
+      </div>
+    </section>
+  </main>
+  <script src="../draw-title.js"></script>
+</body>
+</html>
